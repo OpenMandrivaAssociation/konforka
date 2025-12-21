@@ -12,6 +12,8 @@ URL:		https://kin.klever.net/konforka/
 Source0:	konforka-20221024.tar.xz
 Patch0:		konforka-linkage_fix.diff
 Patch1:		konforka-gcc43.diff
+BuildRequires:	libtool-base
+BuildRequires:	slibtool
 BuildRequires:	autoconf automake libtool
 BuildRequires:	pkgconfig
 BuildRequires:	pkgconfig(libpqxx)
