@@ -5,7 +5,7 @@
 Summary:	Convenience library for common KIN project code
 Name:		konforka
 Version:	0.0.1
-Release:	0.20221024.1
+Release:	0.20221024.2
 Group:		System/Libraries
 License:	MIT
 URL:		https://kin.klever.net/konforka/
