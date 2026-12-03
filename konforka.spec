@@ -16,10 +16,8 @@ BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	autoconf automake libtool
 BuildRequires:	pkgconfig
-BuildRequires:	pkgconfig(libpqxx)
 BuildRequires:	doxygen
 BuildRequires:	libxslt-proc
-BuildRequires:	postgresql-devel
 
 %description
 Convenience library for common KIN project code.
@@ -62,13 +60,14 @@ This package contains the static konforka library and its header files.
 %prep
 %autosetup -p0 -n %{name}
 autoreconf -fi
-%configure
+# libpqxx 7 removed the connection types this pool uses.
+%configure --without-libpqxx
 
 %build
-%make_build
+%make_build LIBTOOL=slibtool
 
 %install
-%make_install
+%make_install LIBTOOL=slibtool
 
 # cleanups
 rm -f %{buildroot}%{_libdir}/*.*a
